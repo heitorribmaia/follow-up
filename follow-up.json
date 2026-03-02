@@ -1,0 +1,587 @@
+{
+  "name": "Smart Follow-Up Worker",
+  "nodes": [
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Você é responsável por enviar follow-ups personalizados de uma confeitaria.\n\n=== HISTÓRICO DA CONVERSA ===\n{{ $json.historico }}\n==============================\n\nCrie uma mensagem curta, humana, natural e amigável,\nque retome o assunto com leveza.\n\nRegras:\n- Não peça desculpas.\n- Não pressione o cliente.\n- Não mencione que é follow-up.\n- Não repita a última pergunta.\n- Não invente nada fora do histórico.\n- Não liste preços.\n- Não pergunte mil coisas.\n- Apenas retome o tema.\n\nMensagem final: SOMENTE o texto a ser enviado.\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        736,
+        16
+      ],
+      "id": "03e21a09-4450-437c-b75b-bb4d40857556",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tipo_followup }}",
+                    "rightValue": "24h",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9ec64c8a-3af3-4258-b536-2614fa90c130"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "24h"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3637452b-c5e4-408c-84cc-76db5a9491d9",
+                    "leftValue": "={{ $json.tipo_followup }}",
+                    "rightValue": "7d",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "7d"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4115c3b8-fe39-4a4a-b2b8-c47fba6a179c",
+                    "leftValue": "={{ $json.tipo_followup }}",
+                    "rightValue": "14d",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "14d"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        464,
+        0
+      ],
+      "id": "ab4f81a7-cc4b-4655-ae55-b12710f24f61",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Você é responsável por enviar follow-ups personalizados de uma confeitaria.\n\n=== HISTÓRICO DA CONVERSA ===\n{{ $json.historico }}\n==============================\n\nCrie uma mensagem curta, humana, natural e amigável,\nque retome o assunto com leveza.\n\nRegras:\n- Não peça desculpas.\n- Não pressione o cliente.\n- Não mencione que é follow-up.\n- Não repita a última pergunta.\n- Não invente nada fora do histórico.\n- Não liste preços.\n- Não pergunte mil coisas.\n- Apenas retome o tema.\n\nMensagem final: SOMENTE o texto a ser enviado.\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        736,
+        -176
+      ],
+      "id": "c8947c12-2c79-403b-bc33-894cc90062ff",
+      "name": "Message a model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Você é responsável por enviar follow-ups personalizados de uma confeitaria.\n\n=== HISTÓRICO DA CONVERSA ===\n{{ $json.historico }}\n==============================\n\nCrie uma mensagem curta, humana, natural e amigável,\nque retome o assunto com leveza.\n\nRegras:\n- Não peça desculpas.\n- Não pressione o cliente.\n- Não mencione que é follow-up.\n- Não repita a última pergunta.\n- Não invente nada fora do histórico.\n- Não liste preços.\n- Não pergunte mil coisas.\n- Apenas retome o tema.\n\nMensagem final: SOMENTE o texto a ser enviado.\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        736,
+        224
+      ],
+      "id": "6da15caa-2af2-4943-98f2-1dd1afc5f613",
+      "name": "Message a model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEETS_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "clientes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEETS_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telefone": "={{ $('FILTRAR QUEM PRECISA DE FOLLOW UP').item.json.telefone }}",
+            "f24h": "TRUE",
+            "ultimo_contato": "={{ $now.setZone('America/Sao_Paulo').toFormat('dd/MM/yyyy HH:mm') }}"
+          },
+          "matchingColumns": [
+            "telefone"
+          ],
+          "schema": [
+            {
+              "id": "telefone",
+              "displayName": "telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        -176
+      ],
+      "id": "a1d96993-edc6-42b1-b84d-66166ad2af82",
+      "name": "FOLLOW UP 24",
+      "credentials": {
+        "googleApi": {
+          "id": "YOUR_GOOGLE_CREDENTIAL_ID",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEETS_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "clientes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEETS_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telefone": "={{ $('FILTRAR QUEM PRECISA DE FOLLOW UP').item.json.telefone }}",
+            "f7d": "TRUE",
+            "ultimo_contato": "={{ $now.setZone('America/Sao_Paulo').toFormat('dd/MM/yyyy HH:mm') }}"
+          },
+          "matchingColumns": [
+            "telefone"
+          ],
+          "schema": [
+            {
+              "id": "telefone",
+              "displayName": "telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        16
+      ],
+      "id": "033309ed-8c81-4863-9969-bf88688f4de7",
+      "name": "FOLLOW UP 7D",
+      "credentials": {
+        "googleApi": {
+          "id": "YOUR_GOOGLE_CREDENTIAL_ID",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEETS_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "clientes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEETS_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telefone": "={{ $('FILTRAR QUEM PRECISA DE FOLLOW UP').item.json.telefone }}",
+            "ultimo_contato": "={{ $now.setZone('America/Sao_Paulo').toFormat('dd/MM/yyyy HH:mm') }}",
+            "f14d": "TRUE"
+          },
+          "matchingColumns": [
+            "telefone"
+          ],
+          "schema": [
+            {
+              "id": "telefone",
+              "displayName": "telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        224
+      ],
+      "id": "bf778bf9-465f-49d8-bd1e-228dde017456",
+      "name": "FOLLOW UP 14D",
+      "credentials": {
+        "googleApi": {
+          "id": "YOUR_GOOGLE_CREDENTIAL_ID",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEETS_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "clientes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEETS_ID/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "ativo"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        80,
+        16
+      ],
+      "id": "3e21973b-ce09-4bd2-9760-5c3f1d4ad147",
+      "name": "CLIENTES|PLANILHA",
+      "credentials": {
+        "googleApi": {
+          "id": "YOUR_GOOGLE_CREDENTIAL_ID",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "mode": "custom",
+              "cronExpression": "*/10 * * * *"
+            }
+          ]
+        }
+      },
+      "id": "09cea79a-8280-4d26-8378-29a7fffec52e",
+      "name": "CRON - EXECUTAR A CADA 10 MIN",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const leads = $input.all();\nconst agora = new Date();\n\nconst msPorHora = 3600 * 1000;\n\n// Função para ler data BR ou ISO manualmente\nfunction lerData(dataStr) {\n    if (!dataStr) return null;\n    const s = String(dataStr).trim();\n    \n    // Tenta BR: DD/MM/YYYY HH:mm\n    // Regex pega dia, mes, ano, hora, min\n    const brMatch = s.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})(?:\\s+(\\d{2}):(\\d{2}))?/);\n    \n    if (brMatch) {\n        const dia = parseInt(brMatch[1]);\n        const mes = parseInt(brMatch[2]) - 1;\n        const ano = parseInt(brMatch[3]);\n        const hora = brMatch[4] ? parseInt(brMatch[4]) : 12;\n        const min = brMatch[5] ? parseInt(brMatch[5]) : 0;\n        return new Date(ano, mes, dia, hora, min);\n    }\n    \n    // Tenta ISO\n    const d = new Date(s);\n    return isNaN(d.getTime()) ? null : d;\n}\n\nconst elegiveis = [];\n\nfor (const item of leads) {\n    const dados = item.json;\n    \n    if (!dados.ultimo_contato) continue;\n\n    const ultimaData = lerData(dados.ultimo_contato);\n    if (!ultimaData) continue;\n\n    // Diferença em horas\n    const diffMs = agora - ultimaData;\n    const horasPassadas = diffMs / msPorHora;\n\n    const f24h = String(dados.f24h).toUpperCase() === \"TRUE\";\n    const f7d = String(dados.f7d).toUpperCase() === \"TRUE\";\n    const f14d = String(dados.f14d).toUpperCase() === \"TRUE\";\n    const status = String(dados.status).toLowerCase();\n\n    if (status !== \"ativo\") continue;\n\n    let tipo = null;\n    let coluna = null;\n\n    if (horasPassadas >= 24 && horasPassadas < 168 && !f24h) {\n        tipo = \"24h\";\n        coluna = \"f24h\";\n    }\n    else if (horasPassadas >= 168 && horasPassadas < 336 && !f7d) {\n        tipo = \"7d\";\n        coluna = \"f7d\";\n    }\n    else if (horasPassadas >= 336 && !f14d) {\n        tipo = \"14d\";\n        coluna = \"f14d\";\n    }\n\n    if (tipo) {\n        elegiveis.push({\n            telefone: dados.telefone,\n            historico: dados.historico,\n            tipo_followup: tipo,\n            coluna_atualizar: coluna,\n            debug_horas: horasPassadas\n        });\n    }\n}\n\nreturn elegiveis;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        288,
+        16
+      ],
+      "id": "31ca336b-fe39-4fc0-a469-cb1c224a3d72",
+      "name": "FILTRAR QUEM PRECISA DE FOLLOW UP"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR_EVOLUTION_API_URL/message/sendText/YOUR_INSTANCE",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "=YOUR_EVOLUTION_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"number\": \"{{ $('FILTRAR QUEM PRECISA DE FOLLOW UP').item.json.telefone }}\",\n  \"text\": \"{{ $json.output[0].content[0].text }}\"\n}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1088,
+        -176
+      ],
+      "id": "c7f7f011-8a14-4061-bc4a-6cd9b6d0f1c8",
+      "name": "EVOLUTION|API1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_EVOLUTION_CREDENTIAL_ID",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR_EVOLUTION_API_URL/message/sendText/YOUR_INSTANCE",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "=YOUR_EVOLUTION_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"number\": \"{{ $('FILTRAR QUEM PRECISA DE FOLLOW UP').item.json.telefone }}\",\n  \"text\": \"{{ $json.output[0].content[0].text }}\"\n}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1088,
+        16
+      ],
+      "id": "755c18e3-a47e-4b81-8b44-c2e257690701",
+      "name": "EVOLUTION|API",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_EVOLUTION_CREDENTIAL_ID",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR_EVOLUTION_API_URL/message/sendText/YOUR_INSTANCE",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "=YOUR_EVOLUTION_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"number\": \"{{ $('FILTRAR QUEM PRECISA DE FOLLOW UP').item.json.telefone }}\",\n  \"text\": \"{{ $json.output[0].content[0].text }}\"\n}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1088,
+        224
+      ],
+      "id": "80f9006a-4680-47c5-acb5-3e4bdf71515e",
+      "name": "EVOLUTION|API2",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_EVOLUTION_CREDENTIAL_ID",
+          "name": "Header Auth account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Message a model": {"main": [[{"node": "EVOLUTION|API","type": "main","index": 0}]]},
+    "Switch": {"main": [[{"node": "Message a model1","type": "main","index": 0}], [{"node": "Message a model","type": "main","index": 0}], [{"node": "Message a model2","type": "main","index": 0}]]},
+    "Message a model1": {"main": [[{"node": "EVOLUTION|API1","type": "main","index": 0}]]},
+    "Message a model2": {"main": [[{"node": "EVOLUTION|API2","type": "main","index": 0}]]},
+    "CLIENTES|PLANILHA": {"main": [[{"node": "FILTRAR QUEM PRECISA DE FOLLOW UP","type": "main","index": 0}]]},
+    "CRON - EXECUTAR A CADA 10 MIN": {"main": [[{"node": "CLIENTES|PLANILHA","type": "main","index": 0}]]},
+    "FILTRAR QUEM PRECISA DE FOLLOW UP": {"main": [[{"node": "Switch","type": "main","index": 0}]]},
+    "EVOLUTION|API1": {"main": [[{"node": "FOLLOW UP 24","type": "main","index": 0}]]},
+    "EVOLUTION|API": {"main": [[{"node": "FOLLOW UP 7D","type": "main","index": 0}]]},
+    "EVOLUTION|API2": {"main": [[{"node": "FOLLOW UP 14D","type": "main","index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "versionId": "003de4fa-4b92-48b8-85ac-9d6af335c032"
+}
